@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e7d32">
+<title>SIMTANI - Sistem Informasi Manajemen Tani</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#2e7d32;font-family:Nunito,system-ui,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f1f8e9}
+#sp{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:12vh;text-align:center;color:#fff;overflow:hidden;background:linear-gradient(180deg,var(--s1),var(--s2) 60%,#ffe9a8);transition:opacity .9s,transform .9s}
+#sp.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.sun{position:absolute;top:7vh;right:14vw;width:90px;height:90px;border-radius:50%;background:#ffd54f;box-shadow:0 0 0 14px #ffd54f44,0 0 60px 30px #ffe08266;animation:pulse 4s ease-in-out infinite}
+.cl{position:absolute;height:34px;width:110px;background:#fff;border-radius:40px;opacity:.85;animation:drift linear infinite}
+.cl::before,.cl::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cl::before{width:50px;height:50px;top:-22px;left:18px}.cl::after{width:36px;height:36px;top:-14px;left:58px}
+.c1{top:16vh;animation-duration:38s}.c2{top:28vh;animation-duration:55s;animation-delay:-20s;transform:scale(.7)}.c3{top:9vh;animation-duration:70s;animation-delay:-40s;transform:scale(.55)}
+@keyframes drift{from{left:-160px}to{left:110%}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.txt{position:relative;z-index:5;padding:0 20px;animation:up 1s .2s both}
+.emo{font-size:58px;animation:bob 2.2s ease-in-out infinite;display:inline-block}
+.hi{font-family:Pacifico,cursive;font-size:clamp(30px,7vw,54px);text-shadow:0 3px 12px #1b5e2088;margin:6px 0}
+.sub{font-size:clamp(15px,3.4vw,20px);font-weight:700;text-shadow:0 2px 8px #1b5e2077}
+.app{margin-top:14px;display:inline-block;background:#ffffffdd;color:#1b5e20;padding:7px 20px;border-radius:30px;font-weight:800;letter-spacing:2px;font-size:15px}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+.hill{position:absolute;left:-10%;width:120%;border-radius:50% 50% 0 0/100% 100% 0 0}
+.h1{bottom:22vh;height:26vh;background:#81c784}.h2{bottom:12vh;height:26vh;background:#4caf50;left:-30%}.h3{bottom:0;height:24vh;background:#2e7d32;border-radius:0}
+.pd{position:absolute;bottom:0;left:0;right:0;height:22vh;display:flex;align-items:flex-end;justify-content:space-around;z-index:3;font-size:clamp(26px,6vw,42px);padding:0 2vw}
+.pd span{display:inline-block;transform-origin:bottom center;animation:sway 2.6s ease-in-out infinite}
+.pd span:nth-child(2n){animation-delay:-.8s}.pd span:nth-child(3n){animation-delay:-1.5s}
+@keyframes sway{50%{transform:rotate(7deg)}}
+.rm{position:absolute;bottom:14vh;font-size:44px;z-index:2;animation:walk 16s linear infinite}
+@keyframes walk{from{left:-60px}to{left:105%}}
+.ld{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);z-index:6;width:min(260px,70vw);text-align:center;color:#fff;font-weight:700;font-size:14px}
+.bar{height:10px;background:#ffffff55;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54f,#fff59d);border-radius:10px;animation:fill 2.8s ease-out forwards}
+@keyframes fill{to{width:100%}}
+#fb{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:100;background:#fff;color:#1b5e20;padding:10px 18px;border-radius:30px;box-shadow:0 6px 20px #0003;font-weight:700;text-decoration:none;display:none;transition:.2s}
+#fb:hover{background:#ffd54f;transform:translateX(-50%) translateY(-3px)}
+</style></head><body>
+<iframe id="app" title="SIMTANI" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div id="sp">
+  <div class="sun"></div><div class="cl c1"></div><div class="cl c2"></div><div class="cl c3"></div>
+  <div class="txt"><div class="emo" id="em">🌾</div><div class="hi" id="hi">Sugeng Rawuh</div><div class="sub" id="sb">Selamat datang, Sedulur Tani!</div><div class="app">🌱 SIMTANI</div></div>
+  <div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div>
+  <div class="rm">🐄</div>
+  <div class="pd">🌾🌾🌻🌾🌾🌽🌾🌾🌻🌾🌾🌽🌾🌾</div>
+  <div class="ld"><div class="bar"><i></i></div><span id="lt">Menyiapkan lahan…</span></div>
+</div>
+<a id="fb" href="#" target="_blank" rel="noopener">Buka SIMTANI di tab baru ↗</a>
+<script>
+const GAS='https://script.google.com/macros/s/AKfycbyQcnetJsejGoiTU-wHslUwI3wDGMExcQvVGqrJ-b7s1kW5SAjrCB1lrHQjmUtfKA7X/exec';
+const h=new Date().getHours();
+const T=h<11?['Sugeng Enjing','Selamat pagi, semoga panen melimpah hari ini!','🐓','#4fc3f7','#b3e5fc']:
+h<15?['Sugeng Siang','Selamat siang, tetap semangat di ladang!','☀️','#29b6f6','#81d4fa']:
+h<18?['Sugeng Sonten','Selamat sore, mari catat hasil tani hari ini!','🌇','#ff9a56','#ffcc80']:
+['Sugeng Dalu','Selamat malam, saatnya rekap kegiatan tani!','🌙','#283593','#5c6bc0'];
+document.getElementById('hi').textContent=T[0];document.getElementById('sb').textContent=T[1];document.getElementById('em').textContent=T[2];
+const sp=document.getElementById('sp');sp.style.setProperty('--s1',T[3]);sp.style.setProperty('--s2',T[4]);
+const msgs=['Menyiapkan lahan…','Menebar benih…','Menyiram tanaman…','Siap panen data! 🌾'];let i=0;
+const lt=document.getElementById('lt'),iv=setInterval(()=>{lt.textContent=msgs[Math.min(++i,3)]},750);
+let loaded=false,min=false;
+function done(){if(loaded&&min){clearInterval(iv);sp.classList.add('out');setTimeout(()=>sp.remove(),1000)}}
+const f=document.getElementById('app');f.onload=()=>{loaded=true;done()};f.src=GAS;
+setTimeout(()=>{min=true;done()},3000);
+setTimeout(()=>{if(!loaded){const b=document.getElementById('fb');b.href=GAS;b.style.display='block'}},9000);
+setTimeout(()=>{loaded=true;done()},14000);
+</script></body></html>
