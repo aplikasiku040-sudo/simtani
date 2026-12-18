@@ -2,6 +2,8 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2e7d32">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>SIMTANI - Sistem Informasi Manajemen Tani</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet">
 <style>
@@ -34,7 +36,7 @@ html,body{height:100%;overflow:hidden;background:#2e7d32;font-family:Nunito,syst
 @keyframes walk{from{left:-60px}to{left:105%}}
 .ld{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);z-index:6;width:min(260px,70vw);text-align:center;color:#fff;font-weight:700;font-size:14px}
 .bar{height:10px;background:#ffffff55;border-radius:10px;overflow:hidden;margin-bottom:6px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54f,#fff59d);border-radius:10px;animation:fill 2.8s ease-out forwards}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd54f,#fff59d);border-radius:10px;animation:fill 1.6s ease-out forwards}
 @keyframes fill{to{width:100%}}
 </style></head><body>
 <iframe id="app" title="SIMTANI" allow="clipboard-write; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -56,10 +58,10 @@ h<18?['Sugeng Sonten','Selamat sore, mari catat hasil tani hari ini!','🌇','#f
 document.getElementById('hi').textContent=T[0];document.getElementById('sb').textContent=T[1];document.getElementById('em').textContent=T[2];
 const sp=document.getElementById('sp');sp.style.setProperty('--s1',T[3]);sp.style.setProperty('--s2',T[4]);
 const msgs=['Menyiapkan lahan…','Menebar benih…','Menyiram tanaman…','Siap panen data! 🌾'];let i=0;
-const lt=document.getElementById('lt'),iv=setInterval(()=>{lt.textContent=msgs[Math.min(++i,3)]},750);
+const lt=document.getElementById('lt'),iv=setInterval(()=>{lt.textContent=msgs[Math.min(++i,3)]},400);
 let loaded=false,min=false;
 function done(){if(loaded&&min){clearInterval(iv);sp.classList.add('out');setTimeout(()=>sp.remove(),1000)}}
 const f=document.getElementById('app');f.onload=()=>{loaded=true;done()};f.src=GAS;
-setTimeout(()=>{min=true;done()},3000);
+setTimeout(()=>{min=true;done()},1600);
 setTimeout(()=>{loaded=true;done()},14000);
 </script></body></html>
